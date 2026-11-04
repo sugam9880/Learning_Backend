@@ -56,14 +56,21 @@ const dislike = asyncHandler(async (req, res) => {
 
 const likeStatus = asyncHandler(async (req, res) => {
   const { videoId } = req.params;
-  // const user = req.user._id;
-  const like = await Like.findOne({
+  const likedBy = new mongoose.Types.ObjectId(req.user._id);
+  // console.log("likedBy/ userrrrrrrrrrrrr", likedBy);
+
+  if (!likedBy) {
+    // console.log("User Not founddddddddddddddddddddd");
+    throw new ApiError(400, "user not found");
+  }
+
+  const like = await Like.find({
     videoId,
-    // likedBy: user,
+    likedBy,
   });
   const likeCount = await Like.countDocuments({ videoId });
 
-  if (like) {
+  if (like.length > 0) {
     return res
       .status(200)
       .json(new apiResponse(200, [{ likeCount }, true], " liked"));

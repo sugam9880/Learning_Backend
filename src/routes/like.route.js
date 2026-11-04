@@ -12,7 +12,7 @@ const likeRouter = Router();
 
 likeRouter.route("/liked/:videoId").post(verifyjwt, like);
 likeRouter.route("/disliked/:videoId").delete(verifyjwt, dislike);
-likeRouter.route("/likeStatus/:videoId").get(likeStatus);
+likeRouter.route("/likeStatus/:videoId").get(verifyjwt, likeStatus);
 likeRouter.route("/liked_Videos").get(verifyjwt, getLikedvideos);
 
 export { likeRouter };
