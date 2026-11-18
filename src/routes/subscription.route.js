@@ -21,6 +21,6 @@ subscriptionRouter.route("/getSubscriber").get(verifyjwt, getSubscriber);
 //subscribe status
 subscriptionRouter
   .route("/subscribeStatus_/:channelId/and/count")
-  .get(subscribeStatus);
+  .get(verifyjwt, subscribeStatus);
 
 export { subscriptionRouter };

@@ -106,15 +106,27 @@ const subscribeStatus = asyncHandler(async (req, res) => {
   const { channelId } = req.params;
 
   const subscriber = req.user._id;
+  console.log("userId = ", req.user._id);
 
   const findSubscription = await Subscription.find({
     channelId,
     subscriber,
   });
+
+  const countsubscription = await Subscription.countDocuments({
+    channelId,
+    subscriber,
+  });
   if (findSubscription.length > 0) {
-    return res.status(200).json(new apiResponse(200, true, "doc not found"));
+    return res
+      .status(200)
+      .json(
+        new apiResponse(200, [true, { countsubscription }], "doc not found")
+      );
   } else {
-    return res.status(200).json(new apiResponse(200, false, "doc found"));
+    return res
+      .status(200)
+      .json(new apiResponse(200, [false, { countsubscription }], "doc found"));
   }
 });
 
