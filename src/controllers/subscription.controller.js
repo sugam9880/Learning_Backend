@@ -42,12 +42,18 @@ const subscribe = asyncHandler(async (req, res) => {
 
 const unsubscrbe = asyncHandler(async (req, res) => {
   const { channelId } = req.params;
+  const user = req.user._id;
   if (!channelId) {
     throw new ApiError(400, "not found");
   }
-  const user = req.user?._id;
+  console.log("successfullt got up to here", channelId, user);
 
-  const unsubscribed = await Subscription.findByIdAndDelete(channelId);
+  // const user = req.user?._id;
+
+  const unsubscribed = await Subscription.findOneAndDelete({
+    channelId,
+    subscriber: new mongoose.Types.ObjectId(user),
+  });
 
   if (!unsubscribed) {
     throw new ApiError(400, "you havent subscribe yet");

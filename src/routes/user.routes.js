@@ -59,6 +59,7 @@ router.route("/user_videos").get(verifyjwt, getUserVideos);
 // router.route("/tokenRefreshed").post(verifyjwt, refreshAccessToken);
 router.route("/channel/:userName").get(getChannel);
 router.route("/channel").get(verifyjwt, getChannel);
+// router.route("/channel").get(getChannel);
 router
   .route("/removeVideo/:ownerId")
   .patch(verifyjwt, removevideoFromWatchHistory);

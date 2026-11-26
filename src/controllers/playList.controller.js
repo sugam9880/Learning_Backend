@@ -109,21 +109,18 @@ const removeFromPlayList = asyncHandler(async (req, res) => {
 });
 
 const deletePlayList = asyncHandler(async (req, res) => {
-  const { name, desciption } = req.body;
-  const { playListId, videoId } = req.params;
-  const owner = req.user._id;
+  // const { name, description } = req.body;
+  const { playListId } = req.params;
+  console.log("before");
 
-  if (!(name, desciption, videoId, user)) {
-    throw new ApiError(404, "PlayList not found");
+  if (!playListId) {
+    throw new ApiError(304, "playList id is required");
   }
+  console.log("after");
 
-  const deletingPlayList = await Playlist.findOneAndDelete(
-    name,
-    desciption,
-    playListId,
-    videoId,
-    owner
-  );
+  const deletingPlayList = await Playlist.findOneAndDelete({
+    _id: new mongoose.Types.ObjectId(playListId),
+  });
 
   if (!deletePlayList) {
     throw new ApiError(299, "server failed");
@@ -131,7 +128,7 @@ const deletePlayList = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .json(new apiResponse(200, { deletePlayList }, "PlayList deleted"));
+    .json(new apiResponse(200, { deletingPlayList }, "PlayList deleted"));
 });
 
 const getPlayList = asyncHandler(async (req, res) => {

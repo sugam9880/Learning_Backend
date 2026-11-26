@@ -31,7 +31,7 @@ playlistRouter
 // delete playList
 
 playlistRouter
-  .route("/PlayList/deletePlayList/:PlayListId/:videoId")
+  .route("/PlayList/deletePlayList/:playListId")
   .delete(verifyjwt, deletePlayList);
 
 //getAllPlayList
