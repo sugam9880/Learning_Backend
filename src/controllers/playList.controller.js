@@ -72,16 +72,16 @@ const addToPalyList = asyncHandler(async (req, res) => {
 });
 
 const removeFromPlayList = asyncHandler(async (req, res) => {
-  const { PlayListId, videoId } = req.params; // id
+  const { videoId, playListId } = req.params; // id
   const owner = req.user._id;
 
-  if (!(PlayListId && videoId)) {
+  if (!(videoId, playListId)) {
     throw new ApiError(409, "Server failed please try again later");
   }
 
   const removeVideoFromPlayList = await Playlist.findOneAndUpdate(
     {
-      _id: PlayListId,
+      _id: new mongoose.Types.ObjectId(playListId),
       owner,
     },
     {

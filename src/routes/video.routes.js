@@ -25,7 +25,7 @@ videoRouter.route("/uploadingVideo").post(
   uploadvideo
 );
 
-videoRouter.route("/deletevideo/:videoId").delete(removeVideo);
+videoRouter.route("/deletevideo/:videoId").delete(verifyjwt, removeVideo);
 
 videoRouter.route("/All_YtVideos").get(getAllVideos);
 videoRouter.route("/updateView/:videoId").patch(updateViewsOfVideo);

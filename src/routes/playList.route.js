@@ -25,7 +25,7 @@ playlistRouter
 // remove video from playList
 
 playlistRouter
-  .route("/PlayList/removeFromPlayList/:PlayListId/:videoId")
+  .route("/PlayList/removeFromPlayList/:videoId/:playListId")
   .patch(verifyjwt, removeFromPlayList);
 
 // delete playList
