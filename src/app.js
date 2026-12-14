@@ -11,7 +11,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: "youtube-front-end-omega.vercel.app",
+    origin: "https://youtube-front-end-three.vercel.app",
     credentials: true,
   })
 );
