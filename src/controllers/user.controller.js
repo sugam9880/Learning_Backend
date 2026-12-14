@@ -154,6 +154,7 @@ const loginUser = asyncHandler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true, // after we do this we cannot modify from front end we can only modify from server
+    sameSite: "none",
   };
   return res
     .status(200)
@@ -183,6 +184,7 @@ const logOutUser = asyncHandler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true, // after we do this we cannot modify from front end we can only modify from server
+    sameSite: "none",
   };
   return res
     .status(200)
@@ -220,6 +222,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true,
+    sameSite: "none",
   };
 
   const { accessToken, refreshToken } = await generateAccessAndRefreshTokens(
